@@ -18,7 +18,7 @@ Dearly is a private digital journaling app that gives people a calm, personal sp
 
 ## Demo Walkthrough/Picture
 
-<p font-weight=bold; >Pictures</p>
+<p>Pictures</p>
 
 <img src="static/images/picture_1.png" width=500>
 <img src="static/images/picture_2.png" width=500>
