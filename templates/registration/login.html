@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Welcome back — Dearly{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-note">
+    <span class="tape"></span>
+    <p class="hand-note large">
+      Your journal<br>
+      has been waiting<br>
+      for you.
+    </p>
+    <span class="pressed-flower">❧</span>
+  </div>
+  
+  <div class="auth-card">
+    <span class="eyebrow">Welcome back</span>
+    <h1>Return to your pages.</h1>
+    <p class="muted">A quiet moment is just a login away.</p>
+    
+    <form method="post" class="stacked-form" novalidate>
+      {% csrf_token %}
+      
+      {{ form.non_field_errors }}
+      
+      <label for="id_username">Username</label>
+      {{ form.username }}
+      {{ form.username.errors }}
+      
+      <label for="id_password">Password</label>
+      {{ form.password }}
+      {{ form.password.errors }}
+      
+      <div class="form-inline">
+        <label class="check">
+          <input type="checkbox" name="remember">
+          Remember me
+        </label>
+        <a href="{% url 'accounts:password_reset' %}">Forgot password?</a>
+      </div>
+      
+      <button class="button full" type="submit">Open my journal</button>
+    </form>
+    
+    <p class="auth-switch">
+      New to Dearly? <a href="{% url 'accounts:register' %}">Begin your journal</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

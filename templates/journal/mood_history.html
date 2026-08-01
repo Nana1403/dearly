@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Mood history — Dearly
+{% endblock %}
+
+{% block content %}
+
+<section class="page-shell">
+
+    <div class="page-heading">
+        <span class="eyebrow">
+            No feeling is final
+        </span>
+
+        <h1>
+            Your emotional seasons
+        </h1>
+
+        <p>
+            A quiet record of how your days have felt—not a score, just a
+            pattern to notice.
+        </p>
+    </div>
+
+    <div class="mood-layout">
+
+        <div class="mood-summary-card">
+
+            <h2>
+                Mood garden
+            </h2>
+
+            <div class="mood-bars">
+
+                {% for mood in mood_rows %}
+                    {% widthratio mood.count 10 100 as bar_width %}
+
+                    <div>
+
+                        <span class="bar-label">
+                            {{ mood.icon }} {{ mood.label }}
+                        </span>
+
+                        <span class="bar-track">
+                             <i style="width: {{ bar_width }}%;"></i>
+                        </span>
+
+                        <strong>
+                            {{ mood.count }}
+                        </strong>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <div class="mood-timeline">
+
+            <h2>
+                Recent feelings
+            </h2>
+
+            {% for entry in entries %}
+
+                <a href="{{ entry.get_absolute_url }}">
+
+                    <span>
+                        {{ entry.mood_icon }}
+                    </span>
+
+                    <span>
+                        <strong>
+                            {{ entry.title }}
+                        </strong>
+
+                        <small>
+                            {{ entry.entry_date|date:'M j, Y' }}
+                            ·
+                            {{ entry.get_mood_display }}
+                        </small>
+                    </span>
+
+                </a>
+
+            {% empty %}
+
+                <p class="muted">
+                    Add a mood to an entry and it will bloom here.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ entry.title }} — Dearly
+{% endblock %}
+
+{% block content %}
+
+<section class="reading-shell">
+
+    <div class="reading-actions">
+
+        <a
+            class="back-link"
+            href="{% url 'journal:entry_list' %}"
+        >
+            ← My journal
+        </a>
+
+        <div>
+
+            <form
+                method="post"
+                action="{% url 'journal:toggle_favorite' entry.pk %}"
+            >
+
+                {% csrf_token %}
+
+                <button
+                    class="favorite-button {% if entry.is_favorite %}active{% endif %}"
+                    aria-label="Toggle favorite"
+                >
+                    {% if entry.is_favorite %}
+                        ♥
+                    {% else %}
+                        ♡
+                    {% endif %}
+                </button>
+
+            </form>
+
+            <a
+                class="button small secondary"
+                href="{% url 'journal:entry_edit' entry.pk %}"
+            >
+                Edit page
+            </a>
+
+            <button
+                class="text-button danger"
+                type="button"
+                data-delete-trigger
+            >
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+
+    <article class="reading-page">
+
+        <div class="tape small-tape"></div>
+
+        <header>
+
+            <span class="entry-category">
+                {{ entry.entry_date|date:'l, F j, Y' }}
+                ·
+                {{ entry.mood_icon }}
+                {{ entry.get_mood_display }}
+            </span>
+
+            <h1>
+                {{ entry.title }}
+            </h1>
+
+            <div class="tag-row">
+
+                <span>
+                    {{ entry.get_category_display }}
+                </span>
+
+                {% for tag in entry.tags.all %}
+
+                    <span>
+                        #{{ tag.name }}
+                    </span>
+
+                {% endfor %}
+
+                {% if entry.is_draft %}
+
+                    <span class="draft-tag">
+                        draft
+                    </span>
+
+                {% endif %}
+
+                {% if entry.is_locked %}
+
+                    <span>
+                        🔒 locked
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </header>
+
+        {% if entry.prompt_used %}
+
+            <div class="used-prompt">
+
+                <span>
+                    ✦ The prompt that started this page
+                </span>
+
+                <p>
+                    {{ entry.prompt_used }}
+                </p>
+
+            </div>
+
+        {% endif %}
+
+        {% if entry.image %}
+
+            <img
+                class="entry-image"
+                src="{{ entry.image.url }}"
+                alt="Image attached to {{ entry.title }}"
+            >
+
+        {% endif %}
+
+        <div class="entry-prose">
+            {{ entry.content|linebreaks }}
+        </div>
+
+        <footer>
+            Last touched
+            {{ entry.updated_at|date:'F j, Y \a\t g:i a' }}
+        </footer>
+
+    </article>
+
+    <dialog id="delete-dialog">
+
+        <div class="dialog-paper">
+
+            <h2>
+                Let this page go?
+            </h2>
+
+            <p>
+                This cannot be undone. Your words will be permanently removed.
+            </p>
+
+            <div class="form-actions">
+
+                <button
+                    class="button secondary"
+                    data-close-dialog
+                >
+                    Keep it
+                </button>
+
+                <form
+                    method="post"
+                    action="{% url 'journal:entry_delete' entry.pk %}"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        class="button danger-button"
+                        type="submit"
+                    >
+                        Delete page
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+    const d = document.getElementById("delete-dialog");
+
+    document
+        .querySelector("[data-delete-trigger]")
+        .onclick = () => d.showModal();
+
+    document
+        .querySelector("[data-close-dialog]")
+        .onclick = () => d.close();
+</script>
+
+{% endblock %}

@@ -1,0 +1,308 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if editing %}
+        Edit {{ entry.title }}
+    {% else %}
+        New page
+    {% endif %}
+    — Dearly
+{% endblock %}
+
+{% block content %}
+
+<section class="writing-shell">
+
+    <div class="writing-top">
+
+        <a
+            class="back-link"
+            href="{% if entry %}{{ entry.get_absolute_url }}{% else %}{% url 'journal:dashboard' %}{% endif %}"
+        >
+            ← Back
+        </a>
+
+        <div>
+
+            <span class="eyebrow">
+                {% if editing %}
+                    Return to your words
+                {% else %}
+                    A fresh page
+                {% endif %}
+            </span>
+
+            <h1>
+                {% if editing %}
+                    Edit your entry
+                {% else %}
+                    What would you like to remember?
+                {% endif %}
+            </h1>
+
+        </div>
+
+    </div>
+
+    <div class="writing-layout">
+
+        <form
+            method="post"
+            enctype="multipart/form-data"
+            class="journal-form paper-sheet"
+            id="entry-form"
+        >
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <div class="form-row">
+
+                <div class="field grow">
+
+                    <label for="{{ form.title.id_for_label }}">
+                        Title
+                    </label>
+
+                    {{ form.title }}
+                    {{ form.title.errors }}
+
+                </div>
+
+                <div class="field">
+
+                    <label for="{{ form.entry_date.id_for_label }}">
+                        Date
+                    </label>
+
+                    {{ form.entry_date }}
+                    {{ form.entry_date.errors }}
+
+                </div>
+
+            </div>
+
+            {% if form.prompt_used.value %}
+
+                <div class="used-prompt">
+
+                    <span>
+                        ✦ Writing from
+                    </span>
+
+                    <p>
+                        {{ form.prompt_used.value }}
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+            {{ form.prompt_used }}
+
+            <div class="lined-writing">
+
+                <label
+                    class="sr-only"
+                    for="{{ form.content.id_for_label }}"
+                >
+                    Journal entry
+                </label>
+
+                {{ form.content }}
+                {{ form.content.errors }}
+
+            </div>
+
+            <div class="mood-field">
+
+                <span>
+                    How did this moment feel?
+                </span>
+
+                {{ form.mood }}
+                {{ form.mood.errors }}
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="field">
+
+                    {{ form.category.label_tag }}
+                    {{ form.category }}
+
+                </div>
+
+                <div class="field grow">
+
+                    {{ form.tags_text.label_tag }}
+                    {{ form.tags_text }}
+
+                    <small>
+                        {{ form.tags_text.help_text }}
+                    </small>
+
+                    {{ form.tags_text.errors }}
+
+                </div>
+
+                <div class="field">
+
+                    {{ form.image.label_tag }}
+                    {{ form.image }}
+
+                </div>
+
+            </div>
+
+            <div class="entry-options">
+
+                <label>
+                    {{ form.is_draft }}
+                    Save as draft
+                </label>
+
+                <label>
+                    {{ form.is_favorite }}
+                    Favorite this page
+                </label>
+
+                <label>
+                    {{ form.is_locked }}
+                    Lock this page
+                </label>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button
+                    class="button secondary"
+                    type="submit"
+                    name="is_draft"
+                    value="on"
+                    onclick="document.getElementById('id_is_draft').checked=true"
+                >
+                    Save draft
+                </button>
+
+                <button
+                    class="button"
+                    type="submit"
+                >
+                    Save this page
+                </button>
+
+            </div>
+
+        </form>
+
+        <aside class="prompt-assistant">
+
+            <span class="assistant-star">
+                ✦
+            </span>
+
+            <span class="eyebrow">
+                Dearly’s gentle nudge
+            </span>
+
+            <h2>
+                Need a place to begin?
+            </h2>
+
+            <p>
+                Choose what feels closest. We’ll offer a thoughtful question—not
+                an answer.
+            </p>
+
+            <label for="prompt-category">
+                Prompt theme
+            </label>
+
+            <select id="prompt-category">
+
+                <option value="self-reflection">
+                    Self-reflection
+                </option>
+
+                <option value="gratitude">
+                    Gratitude
+                </option>
+
+                <option value="goals">
+                    Goals
+                </option>
+
+                <option value="relationships">
+                    Relationships
+                </option>
+
+                <option value="school-work">
+                    School or work
+                </option>
+
+                <option value="creativity">
+                    Creativity
+                </option>
+
+                <option value="stress-relief">
+                    Stress relief
+                </option>
+
+                <option value="personal-growth">
+                    Personal growth
+                </option>
+
+            </select>
+
+            <button
+                class="button secondary full"
+                type="button"
+                id="new-prompt"
+            >
+                ✦ Inspire me
+            </button>
+
+            <div
+                class="generated-prompt"
+                id="generated-prompt"
+                hidden
+            >
+
+                <blockquote id="prompt-text"></blockquote>
+
+                <button
+                    type="button"
+                    class="quiet-link"
+                    id="use-prompt"
+                >
+                    Use this prompt →
+                </button>
+
+            </div>
+
+            <small>
+                Dearly offers reflection, not mental-health advice.
+            </small>
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+    window.DEARLY_PROMPT_URL = "{% url 'journal:prompt_api' %}";
+    window.DEARLY_CSRF = "{{ csrf_token }}";
+</script>
+
+<script src="{% load static %}{% static 'js/journal.js' %}"></script>
+
+{% endblock %}

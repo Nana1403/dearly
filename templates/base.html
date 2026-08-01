@@ -1,0 +1,41 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-theme="{% if user.is_authenticated %}{{ user.profile.journal_theme }}{% else %}classic{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dearly is your private, thoughtful place to journal.">
+  <title>{% block title %}Dearly{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% if user.is_authenticated %}{% url 'journal:dashboard' %}{% else %}{% url 'landing' %}{% endif %}" aria-label="Dearly home">
+      <span class="brand-mark">D</span><span>Dearly</span>
+    </a>
+    {% if user.is_authenticated %}
+      <nav class="main-nav" aria-label="Journal navigation">
+        <a href="{% url 'journal:dashboard' %}">Today</a>
+        <a href="{% url 'journal:entry_list' %}">My journal</a>
+        <a href="{% url 'journal:calendar' %}">Calendar</a>
+        <a href="{% url 'journal:mood_history' %}">Moods</a>
+      </nav>
+      <div class="account-menu">
+        <a class="avatar" href="{% url 'accounts:profile' %}" aria-label="Profile settings">{{ user.profile.display_name|default:user.username|first|upper }}</a>
+        <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="text-button" type="submit">Log out</button></form>
+      </div>
+    {% else %}
+      <nav class="guest-nav"><a href="{% url 'accounts:login' %}">Log in</a><a class="button small" href="{% url 'accounts:register' %}">Begin your journal</a></nav>
+    {% endif %}
+  </header>
+
+  {% if messages %}<div class="messages" aria-live="polite">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><span>Made for your inner world.</span><span class="privacy-note">🔒 Your pages belong to you.</span></footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

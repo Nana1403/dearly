@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Locked page — Dearly
+{% endblock %}
+
+{% block content %}
+
+<section class="locked-page">
+
+    <div class="lock-seal">
+        🔒
+    </div>
+
+    <span class="eyebrow">
+        A private page
+    </span>
+
+    <h1>
+        {{ entry.title }}
+    </h1>
+
+    <p>
+        This entry has an extra layer of protection. Enter your account
+        password or journal PIN to continue.
+    </p>
+
+    <form
+        method="post"
+        class="stacked-form"
+    >
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button
+            class="button full"
+            type="submit"
+        >
+            Unlock this page
+        </button>
+    </form>
+
+    <a
+        class="quiet-link"
+        href="{% url 'journal:entry_list' %}"
+    >
+        Return to my journal
+    </a>
+
+</section>
+
+{% endblock %}

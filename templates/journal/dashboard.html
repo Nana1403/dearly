@@ -1,0 +1,260 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Today — Dearly
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-shell">
+
+    <div class="welcome-row">
+
+        <div>
+
+            <span class="eyebrow">
+                {{ request.user.date_joined|date:'l, F j' }}
+            </span>
+
+            <h1>
+                Hello,
+                {{ user.profile.display_name|default:user.username }}.
+            </h1>
+
+            <p>
+                What’s on your mind today?
+            </p>
+
+        </div>
+
+        <a
+            class="button"
+            href="{% url 'journal:entry_create' %}"
+        >
+            ✎ Start writing
+        </a>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <article class="prompt-card">
+
+            <div class="card-label">
+
+                <span>✦</span>
+
+                Today’s gentle prompt
+
+            </div>
+
+            <blockquote>
+                “{{ daily_prompt }}”
+            </blockquote>
+
+            <a href="{% url 'journal:entry_create' %}?prompt={{ daily_prompt|urlencode }}">
+                Write from this prompt
+                <span>→</span>
+            </a>
+
+            <span class="corner-scribble">
+                take your time
+            </span>
+
+        </article>
+
+        <div class="stat-stack">
+
+            <article class="stat-card">
+
+                <span class="stat-icon">
+                    🔥
+                </span>
+
+                <strong>
+                    {{ streak }}
+                </strong>
+
+                <span>
+                    day streak
+                </span>
+
+                <small>
+                    Keep showing up for yourself.
+                </small>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-icon">
+                    ☾
+                </span>
+
+                <strong>
+                    {{ week_entries }}
+                </strong>
+
+                <span>
+                    entries this week
+                </span>
+
+                <small>
+                    {{ total_entries }} pages in your journal.
+                </small>
+
+            </article>
+
+        </div>
+
+        <article class="mood-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        A little check-in
+                    </span>
+
+                    <h2>
+                        How are you feeling?
+                    </h2>
+
+                </div>
+
+                <a href="{% url 'journal:mood_history' %}">
+                    View history
+                </a>
+
+            </div>
+
+            <div class="mood-picker compact">
+
+                {% for key, label, icon in moods %}
+
+                    <a
+                        href="{% url 'journal:entry_create' %}?mood={{ key }}"
+                        title="Write while feeling {{ label }}"
+                    >
+
+                        <span>
+                            {{ icon }}
+                        </span>
+
+                        <small>
+                            {{ label }}
+                        </small>
+
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+            <p class="mood-summary">
+
+                Most often lately:
+
+                <strong>
+                    {{ most_common_mood|capfirst }}
+                </strong>
+
+            </p>
+
+        </article>
+
+        <article class="recent-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        From your pages
+                    </span>
+
+                    <h2>
+                        Recent entries
+                    </h2>
+
+                </div>
+
+                <a href="{% url 'journal:entry_list' %}">
+                    View all
+                </a>
+
+            </div>
+
+            {% for entry in recent_entries %}
+
+                <a
+                    class="entry-row"
+                    href="{{ entry.get_absolute_url }}"
+                >
+
+                    <span class="entry-date">
+
+                        <strong>
+                            {{ entry.entry_date|date:'d' }}
+                        </strong>
+
+                        {{ entry.entry_date|date:'M' }}
+
+                    </span>
+
+                    <span class="entry-summary">
+
+                        <strong>
+
+                            {% if entry.is_locked %}
+                                🔒
+                            {% endif %}
+
+                            {{ entry.title }}
+
+                        </strong>
+
+                        <small>
+
+                            {% if entry.is_locked %}
+
+                                This page is private.
+
+                            {% else %}
+
+                                {{ entry.content|truncatewords:12 }}
+
+                            {% endif %}
+
+                        </small>
+
+                    </span>
+
+                    <span class="entry-mood">
+                        {{ entry.mood_icon }}
+                    </span>
+
+                </a>
+
+            {% empty %}
+
+                <div class="empty-mini">
+
+                    Your first entry will appear here.
+
+                    <a href="{% url 'journal:entry_create' %}">
+                        Write it now →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </article>
+
+    </div>
+
+</section>
+
+{% endblock %}

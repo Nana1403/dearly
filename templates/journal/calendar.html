@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Journal calendar — Dearly
+{% endblock %}
+
+{% block content %}
+
+<section class="page-shell">
+
+    <div class="page-heading split">
+
+        <div>
+
+            <span class="eyebrow">
+                Your days in ink
+            </span>
+
+            <h1>
+                Journal calendar
+            </h1>
+
+            <p>
+                Move through the moments you chose to keep.
+            </p>
+
+        </div>
+
+        <a
+            class="button"
+            href="{% url 'journal:entry_create' %}"
+        >
+            ✎ Write today
+        </a>
+
+    </div>
+
+    <div class="calendar-paper">
+
+        <div class="calendar-nav">
+
+            <a
+                href="?year={{ previous.year }}&month={{ previous.month }}"
+                aria-label="Previous month"
+            >
+                ←
+            </a>
+
+            <h2>
+                {{ current|date:'F Y' }}
+            </h2>
+
+            <a
+                href="?year={{ following.year }}&month={{ following.month }}"
+                aria-label="Next month"
+            >
+                →
+            </a>
+
+        </div>
+
+        <div class="calendar-grid weekdays">
+
+            {% for day in 'SMTWTFS' %}
+
+                <span>
+                    {{ day }}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="calendar-grid days">
+
+            {% for week in weeks %}
+
+                {% for day in week %}
+
+                    {% if day %}
+
+                        <div class="calendar-day">
+
+                            <span>
+                                {{ day.number }}
+                            </span>
+
+                            {% for entry in day.entries|slice:':3' %}
+
+                                <a
+                                    href="{{ entry.get_absolute_url }}"
+                                    title="{{ entry.title }}"
+                                >
+
+                                    {{ entry.mood_icon }}
+
+                                    <small>
+
+                                        {% if entry.is_locked %}
+
+                                            Locked
+
+                                        {% else %}
+
+                                            {{ entry.title|truncatechars:14 }}
+
+                                        {% endif %}
+
+                                    </small>
+
+                                </a>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="calendar-day blank"></div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

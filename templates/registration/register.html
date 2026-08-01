@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Begin your journal — Dearly
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-wrap">
+
+    <div class="auth-note">
+
+        <span class="tape"></span>
+
+        <p class="hand-note large">
+            A little space<br>
+            that is entirely<br>
+            your own.
+        </p>
+
+        <span class="pressed-flower">
+            ❦
+        </span>
+
+    </div>
+
+    <div class="auth-card wide">
+
+        <span class="eyebrow">
+            Begin your journal
+        </span>
+
+        <h1>
+            Make yourself at home.
+        </h1>
+
+        <p class="muted">
+            Your pages are private and protected from the very first word.
+        </p>
+
+        <form
+            method="post"
+            class="stacked-form"
+        >
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+
+                    <small>
+                        {{ field.help_text|safe }}
+                    </small>
+
+                {% endif %}
+
+                {{ field.errors }}
+
+            {% endfor %}
+
+            <button
+                class="button full"
+                type="submit"
+            >
+                Create my journal
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Already have a journal?
+
+            <a href="{% url 'accounts:login' %}">
+                Log in
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

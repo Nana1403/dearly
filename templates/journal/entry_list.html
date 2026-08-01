@@ -1,0 +1,255 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    My journal — Dearly
+{% endblock %}
+
+{% block content %}
+
+<section class="page-shell">
+
+    <div class="page-heading split">
+
+        <div>
+
+            <span class="eyebrow">
+                Every page, in one place
+            </span>
+
+            <h1>
+                My journal
+            </h1>
+
+            <p>
+                Revisit a moment, find a feeling, or begin again.
+            </p>
+
+        </div>
+
+        <a
+            class="button"
+            href="{% url 'journal:entry_create' %}"
+        >
+            ✎ New entry
+        </a>
+
+    </div>
+
+    <form
+        method="get"
+        class="filter-bar"
+    >
+
+        <label class="search-box">
+
+            <span>⌕</span>
+
+            <input
+                name="q"
+                value="{{ request.GET.q }}"
+                placeholder="Search your pages…"
+                aria-label="Search journal"
+            >
+
+        </label>
+
+        <select
+            name="mood"
+            aria-label="Filter by mood"
+        >
+
+            <option value="">
+                Every mood
+            </option>
+
+            {% for key, label in moods %}
+
+                <option
+                    value="{{ key }}"
+                    {% if request.GET.mood == key %}selected{% endif %}
+                >
+                    {{ label }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <select
+            name="category"
+            aria-label="Filter by category"
+        >
+
+            <option value="">
+                Every category
+            </option>
+
+            {% for key, label in categories %}
+
+                <option
+                    value="{{ key }}"
+                    {% if request.GET.category == key %}selected{% endif %}
+                >
+                    {{ label }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <select
+            name="status"
+            aria-label="Filter by status"
+        >
+
+            <option value="">
+                All pages
+            </option>
+
+            <option
+                value="favorites"
+                {% if request.GET.status == 'favorites' %}selected{% endif %}
+            >
+                Favorites
+            </option>
+
+            <option
+                value="drafts"
+                {% if request.GET.status == 'drafts' %}selected{% endif %}
+            >
+                Drafts
+            </option>
+
+        </select>
+
+        <button
+            class="button small"
+            type="submit"
+        >
+            Find pages
+        </button>
+
+    </form>
+
+    <div class="entry-grid">
+
+        {% for entry in entries %}
+
+            <article class="entry-card {% if entry.is_locked %}locked-card{% endif %}">
+
+                <div class="entry-card-top">
+
+                    <span class="date-ribbon">
+                        {{ entry.entry_date|date:'M j, Y' }}
+                    </span>
+
+                    <form
+                        method="post"
+                        action="{% url 'journal:toggle_favorite' entry.pk %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="next"
+                            value="{{ request.get_full_path }}"
+                        >
+
+                        <button
+                            class="favorite-button {% if entry.is_favorite %}active{% endif %}"
+                            aria-label="Toggle favorite"
+                        >
+                            {% if entry.is_favorite %}
+                                ♥
+                            {% else %}
+                                ♡
+                            {% endif %}
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <a href="{{ entry.get_absolute_url }}">
+
+                    <span class="entry-category">
+                        {{ entry.get_category_display }}
+                        ·
+                        {{ entry.mood_icon }}
+                        {{ entry.get_mood_display }}
+                    </span>
+
+                    <h2>
+                        {% if entry.is_locked %}
+                            🔒
+                        {% endif %}
+                        {{ entry.title }}
+                    </h2>
+
+                    <p>
+                        {% if entry.is_locked %}
+                            This page is locked. Open it with your password or
+                            journal PIN.
+                        {% else %}
+                            {{ entry.content|truncatewords:27|default:'A quiet page waiting for words.' }}
+                        {% endif %}
+                    </p>
+
+                    <div class="tag-row">
+
+                        {% for tag in entry.tags.all %}
+
+                            <span>
+                                #{{ tag.name }}
+                            </span>
+
+                        {% endfor %}
+
+                        {% if entry.is_draft %}
+
+                            <span class="draft-tag">
+                                draft
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </a>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-state">
+
+                <span>
+                    ✎
+                </span>
+
+                <h2>
+                    No pages found.
+                </h2>
+
+                <p>
+                    Try another filter, or let this be the beginning of
+                    something.
+                </p>
+
+                <a
+                    class="button"
+                    href="{% url 'journal:entry_create' %}"
+                >
+                    Write a new entry
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

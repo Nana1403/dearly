@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Journal settings — Dearly{% endblock %}
+
+{% block content %}
+<section class="page-shell narrow">
+  <div class="page-heading">
+    <span class="eyebrow">A journal that feels like yours</span>
+    <h1>Profile &amp; settings</h1>
+    <p>Choose your paper, prompt rhythm, and private lock.</p>
+  </div>
+  
+  <div class="paper-card">
+    <form method="post" class="stacked-form" novalidate>
+      {% csrf_token %}
+      
+      {{ form.non_field_errors }}
+      
+      <div class="field">
+        <label for="{{ form.theme.id_for_label }}">Theme</label>
+        {{ form.theme }}
+        {{ form.theme.errors }}
+        {% if form.theme.help_text %}
+          <small class="help-text">{{ form.theme.help_text }}</small>
+        {% endif %}
+      </div>
+      
+      <div class="field">
+        <label for="{{ form.prompt_frequency.id_for_label }}">Prompt frequency</label>
+        {{ form.prompt_frequency }}
+        {{ form.prompt_frequency.errors }}
+        {% if form.prompt_frequency.help_text %}
+          <small class="help-text">{{ form.prompt_frequency.help_text }}</small>
+        {% endif %}
+      </div>
+      
+      <div class="field">
+        <label for="{{ form.journal_pin.id_for_label }}">Journal PIN</label>
+        {{ form.journal_pin }}
+        {{ form.journal_pin.errors }}
+        {% if form.journal_pin.help_text %}
+          <small class="help-text">{{ form.journal_pin.help_text }}</small>
+        {% endif %}
+      </div>
+      
+      <div class="field">
+        <label class="check">
+          {{ form.private_mode }}
+          Private mode
+        </label>
+        {{ form.private_mode.errors }}
+        {% if form.private_mode.help_text %}
+          <small class="help-text">{{ form.private_mode.help_text }}</small>
+        {% endif %}
+      </div>
+      
+      <div class="info-note">
+        🔒 Your journal PIN is hashed, just like a password. 
+        Dearly never stores the original PIN.
+      </div>
+      
+      <div class="form-actions" style="display:flex; gap:10px; margin-top:20px;">
+        <button class="button" type="submit">Save settings</button>
+        <a href="{% url 'dashboard' %}" class="button secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

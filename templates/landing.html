@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Dearly — Your thoughts, held gently{% endblock %}
+{% block content %} 
+
+<section class="hero shell">
+  <div class="hero-copy">
+    <span class="eyebrow">A quieter corner of the internet</span>
+    <h1>Your thoughts,<br><em>held gently.</em></h1>
+    <p>Dearly is a private journal for the days you want to remember, the feelings you need to name, and the thoughts still finding their shape.</p>
+    <div class="hero-actions"><a class="button" href="{% url 'accounts:register' %}">Open your journal <span>→</span></a><a class="quiet-link" href="#inside">See what’s inside</a></div>
+    <div class="trust-row"><span>✦ Private by design</span><span>✦ Prompts when you need them</span><span>✦ No judgment, ever</span></div>
+  </div>
+  <div class="journal-visual" aria-label="An open journal preview">
+    <div class="tape"></div><div class="bookmark"></div>
+    <span class="page-date">SATURDAY, JULY 18</span>
+    <h2>Dear future me,</h2>
+    <p>Today felt softer than I expected. I noticed the light moving across the kitchen table, and for a moment there was nowhere else I needed to be.</p>
+    <p class="hand-note">remember this feeling ♡</p>
+    <div class="page-mood"><span>today’s mood</span><strong>😌 calm</strong></div>
+  </div>
+</section>
+<section id="inside" class="feature-section shell">
+  <div class="section-heading"><span class="eyebrow">Everything you need, nothing you don’t</span><h2>A journal that meets you where you are.</h2></div>
+  <div class="features">
+    <article class="feature-card"><span class="feature-number">01</span><span class="feature-icon">✎</span><h3>Write without limits</h3><p>Capture a quick thought or fill a dozen pages. Draft, edit, tag, and favorite every part of your story.</p></article>
+    <article class="feature-card featured"><span class="feature-number">02</span><span class="feature-icon">✦</span><h3>A gentle nudge</h3><p>Thoughtful, mood-aware prompts help you find a first sentence—while always leaving the story to you.</p></article>
+    <article class="feature-card"><span class="feature-number">03</span><span class="feature-icon">☾</span><h3>Notice your seasons</h3><p>See your moods, streaks, and writing rhythms unfold across weeks and months.</p></article>
+    <article class="feature-card"><span class="feature-number">04</span><span class="feature-icon">⌕</span><h3>Find any memory</h3><p>Search by title or keyword, then filter your pages by mood, date, category, favorites, or drafts.</p></article>
+    <article class="feature-card"><span class="feature-number">05</span><span class="feature-icon">♢</span><h3>Make it your own</h3><p>Add custom tags and optional images, then choose a cream, sage, or rose journal theme.</p></article>
+    <article class="feature-card"><span class="feature-number">06</span><span class="feature-icon">⌁</span><h3>Keep some pages closer</h3><p>Give selected entries an extra lock that opens only with your account password or private journal PIN.</p></article>
+  </div>
+</section>
+<section class="closing-note"><div><span class="ink-flourish">Dear you,</span><h2>There’s no wrong way to begin.</h2><p>Start with a sentence. Start with a feeling. Start right where you are.</p><a class="button light" href="{% url 'accounts:register' %}">Write your first page</a></div></section>
+{% endblock %} 
